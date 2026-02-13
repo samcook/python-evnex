@@ -42,6 +42,7 @@ class EvnexChargePointConnectorMeter(BaseModel):
     frequency: float
     power: float
     raw_register: float = Field(..., alias="register")
+    supplyActivePower: Optional[float] = None
     updatedDate: datetime
     temperature: Optional[float] = None
     voltageL1N: Optional[float] = None

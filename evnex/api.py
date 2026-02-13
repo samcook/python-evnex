@@ -38,7 +38,10 @@ from evnex.schema.v3.charge_points import (
     EvnexGetChargePointSessionsResponse,
     EvnexChargePointSession,
 )
-from evnex.schema.v3.commands import EvnexCommandResponse as EvnexCommandResponseV3
+from evnex.schema.v3.commands import (
+    EvnexCommandResponse as EvnexCommandResponseV3,
+    EvnexEnergyMeterReadingResponse,
+)
 from evnex.schema.v3.generic import EvnexV3APIResponse
 from pydantic_settings import BaseSettings
 
@@ -342,6 +345,29 @@ class Evnex:
         json_data = await self._check_api_response(r)
 
         return EvnexChargePointStatusResponse.model_validate(json_data)
+
+    @retry(
+        wait=wait_random_exponential(multiplier=1, max=60),
+        retry=retry_if_not_exception_type(
+            (ValidationError, NotAuthorizedException, ReadTimeout)
+        ),
+    )
+    async def get_energy_meter_reading(
+        self, charge_point_id: str
+    ) -> EvnexEnergyMeterReadingResponse:
+        """
+        Get the current energy meter reading from a charge point.
+
+        :param charge_point_id:
+        :raises: ReadTimeout if the charge point is offline.
+        """
+        r = await self.httpx_client.post(
+            f"https://client-api.evnex.io/charge-points/{charge_point_id}/commands/get-energy-meter-reading",
+            headers=self._common_headers,
+        )
+        json_data = await self._check_api_response(r)
+
+        return EvnexEnergyMeterReadingResponse.model_validate(json_data)
 
     @retry(
         wait=wait_random_exponential(multiplier=1, max=60),
