@@ -42,6 +42,7 @@ class EvnexChargePointConnectorMeter(BaseModel):
     frequency: float
     power: float
     raw_register: float = Field(..., alias="register")
+    supplyActivePower: Optional[float] = None
     updatedDate: datetime
     temperature: Optional[float] = None
     voltageL1N: Optional[float] = None
@@ -113,3 +114,13 @@ class EvnexChargePointSession(BaseModel):
 
 class EvnexGetChargePointSessionsResponse(BaseModel):
     data: list[EvnexChargePointSession]
+
+
+class EvnexEnergyMeterReading(BaseModel):
+    timestamp: datetime
+    chargingActivePower: float
+    supplyActivePower: float
+
+
+class EvnexEnergyMeterReadingResponse(BaseModel):
+    data: EvnexEnergyMeterReading
