@@ -114,3 +114,14 @@ class EvnexChargePointSession(BaseModel):
 
 class EvnexGetChargePointSessionsResponse(BaseModel):
     data: list[EvnexChargePointSession]
+
+
+class EvnexEnergyMeterReading(BaseModel):
+    timestamp: datetime
+    chargingActivePower: float
+    supplyActivePower: float
+
+
+class EvnexEnergyMeterReadingResponse(BaseModel):
+    data: EvnexEnergyMeterReading
+    status: str
