@@ -38,10 +38,9 @@ from evnex.schema.v3.charge_points import (
     EvnexGetChargePointSessionsResponse,
     EvnexChargePointSession,
     EvnexEnergyMeterReadingResponse,
+    EvnexEnergyMeterReading,
 )
-from evnex.schema.v3.commands import (
-    EvnexCommandResponse as EvnexCommandResponseV3,
-)
+from evnex.schema.v3.commands import EvnexCommandResponse as EvnexCommandResponseV3
 from evnex.schema.v3.generic import EvnexV3APIResponse
 from pydantic_settings import BaseSettings
 

@@ -124,4 +124,3 @@ class EvnexEnergyMeterReading(BaseModel):
 
 class EvnexEnergyMeterReadingResponse(BaseModel):
     data: EvnexEnergyMeterReading
-    status: str

@@ -41,7 +41,6 @@ async def main():
                 meter_reading = await evnex.get_energy_meter_reading(
                     charge_point_id=charge_point.id
                 )
-                print(f"  Status: {meter_reading.status}")
                 print(f"  Timestamp: {meter_reading.data.timestamp}")
                 print(
                     f"  Charging Active Power: {meter_reading.data.chargingActivePower:.2f} W"
